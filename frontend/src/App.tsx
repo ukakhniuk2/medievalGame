@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Routes, Route, useNavigate } from "react-router-dom";
-import Map from "./pages/Map";
+import MapPage from "./map/Map";
 
 const Home: React.FC = () => {
   const [status, setStatus] = useState<string>("loading...");
@@ -26,7 +26,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/map" element={<Map size={100} />} />
+      <Route path="/map" element={<MapPage />} />
     </Routes>
   );
 }
