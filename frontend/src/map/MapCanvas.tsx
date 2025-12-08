@@ -9,7 +9,7 @@ interface Props {
     onSelect: (cell: { x: number; y: number }) => void;
 }
 
-const MapCanvas: React.FC<Props> = ({ size = 1000, cellSize = 32, onSelect }) => {
+const MapCanvas: React.FC<Props> = ({ size = 800, cellSize = 32, onSelect }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     const [state, setState] = useState<MapState>({
