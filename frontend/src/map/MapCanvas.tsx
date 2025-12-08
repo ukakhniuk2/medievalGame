@@ -9,7 +9,7 @@ interface Props {
     onSelect: (cell: { x: number; y: number }) => void;
 }
 
-const MapCanvas: React.FC<Props> = ({ size = 100, cellSize = 32, onSelect }) => {
+const MapCanvas: React.FC<Props> = ({ size = 1000, cellSize = 32, onSelect }) => {
     const canvasRef = useRef<HTMLCanvasElement>(null);
 
     const [state, setState] = useState<MapState>({
@@ -21,6 +21,7 @@ const MapCanvas: React.FC<Props> = ({ size = 100, cellSize = 32, onSelect }) => 
     });
 
     const controls = useMapControls(canvasRef, state, setState, onSelect);
+    const { dragging } = controls;
 
     // подписка на события мыши
     useEffect(() => {
@@ -39,7 +40,7 @@ const MapCanvas: React.FC<Props> = ({ size = 100, cellSize = 32, onSelect }) => 
             window.removeEventListener("mouseup", controls.onMouseUp);
             canvas.removeEventListener("click", controls.onClick);
         };
-    }, [state]);
+    }, [controls]);
 
     // рендер каждый кадр
     useEffect(() => {
@@ -59,7 +60,7 @@ const MapCanvas: React.FC<Props> = ({ size = 100, cellSize = 32, onSelect }) => 
                 width: "100vw",
                 height: "100vh",
                 display: "block",
-                cursor: "grab",
+                cursor: dragging ? "grabbing" : "default",
             }}
         />
     );

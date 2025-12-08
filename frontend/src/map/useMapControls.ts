@@ -10,13 +10,54 @@ export function useMapControls(
     const [dragging, setDragging] = useState(false);
     const [last, setLast] = useState({ x: 0, y: 0 });
 
+    // Функция для ограничения смещения камеры в пределах карты
+    const clampOffset = (offsetX: number, offsetY: number, scale: number) => {
+        const canvas = canvasRef.current;
+        if (!canvas) return { offsetX, offsetY };
+
+        const canvasWidth = canvas.width;
+        const canvasHeight = canvas.height;
+        const mapWidth = state.size * state.cellSize * scale;
+        const mapHeight = state.size * state.cellSize * scale;
+
+        let clampedX = offsetX;
+        let clampedY = offsetY;
+
+        // Если карта больше экрана по горизонтали
+        if (mapWidth > canvasWidth) {
+            // Ограничиваем offsetX между (canvasWidth - mapWidth) и 0
+            // canvasWidth - mapWidth будет отрицательным числом
+            clampedX = Math.max(canvasWidth - mapWidth, Math.min(0, offsetX));
+        } else {
+            // Если карта меньше экрана - центрируем
+            clampedX = (canvasWidth - mapWidth) / 2;
+        }
+
+        // Если карта больше экрана по вертикали
+        if (mapHeight > canvasHeight) {
+            // Ограничиваем offsetY между (canvasHeight - mapHeight) и 0
+            clampedY = Math.max(canvasHeight - mapHeight, Math.min(0, offsetY));
+        } else {
+            // Если карта меньше экрана - центрируем
+            clampedY = (canvasHeight - mapHeight) / 2;
+        }
+
+        return {
+            offsetX: clampedX,
+            offsetY: clampedY,
+        };
+    };
+
     // Зум колёсиком
     const onWheel = (e: WheelEvent) => {
         e.preventDefault();
 
         const newScale = Math.min(4, Math.max(0.3, state.scale - e.deltaY * 0.001));
 
-        setState({ ...state, scale: newScale });
+        // Применяем ограничения после зума
+        const clamped = clampOffset(state.offsetX, state.offsetY, newScale);
+
+        setState({ ...state, scale: newScale, ...clamped });
     };
 
     // начало перетаскивания
@@ -34,10 +75,15 @@ export function useMapControls(
 
         setLast({ x: e.clientX, y: e.clientY });
 
+        const newOffsetX = state.offsetX + dx;
+        const newOffsetY = state.offsetY + dy;
+
+        // Применяем ограничения
+        const clamped = clampOffset(newOffsetX, newOffsetY, state.scale);
+
         setState({
             ...state,
-            offsetX: state.offsetX + dx,
-            offsetY: state.offsetY + dy,
+            ...clamped,
         });
     };
 
@@ -64,5 +110,6 @@ export function useMapControls(
         onMouseMove,
         onMouseUp,
         onClick,
+        dragging,
     };
 }
