@@ -57,8 +57,11 @@ const MapCanvas: React.FC<Props> = ({ size = 1000, cellSize = 32, onSelect }) =>
             width={window.innerWidth}
             height={window.innerHeight}
             style={{
-                width: "100vw",
-                height: "100vh",
+                position: "fixed",
+                top: 0,
+                left: 0,
+                width: "100%",
+                height: "100%",
                 display: "block",
                 cursor: dragging ? "grabbing" : "default",
             }}

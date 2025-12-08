@@ -20,31 +20,31 @@ export function useMapControls(
         const mapWidth = state.size * state.cellSize * scale;
         const mapHeight = state.size * state.cellSize * scale;
 
-        let clampedX = offsetX;
-        let clampedY = offsetY;
+        // Если карта меньше canvas, центрируем
+        let minX = 0;
+        let maxX = 0;
+        let minY = 0;
+        let maxY = 0;
 
-        // Если карта больше экрана по горизонтали
         if (mapWidth > canvasWidth) {
-            // Ограничиваем offsetX между (canvasWidth - mapWidth) и 0
-            // canvasWidth - mapWidth будет отрицательным числом
-            clampedX = Math.max(canvasWidth - mapWidth, Math.min(0, offsetX));
+            // Карта больше экрана - ограничиваем, чтобы не было пустого пространства
+            minX = canvasWidth - mapWidth;
+            maxX = 0;
         } else {
-            // Если карта меньше экрана - центрируем
-            clampedX = (canvasWidth - mapWidth) / 2;
+            // Карта меньше экрана - центрируем
+            minX = maxX = (canvasWidth - mapWidth) / 2;
         }
 
-        // Если карта больше экрана по вертикали
         if (mapHeight > canvasHeight) {
-            // Ограничиваем offsetY между (canvasHeight - mapHeight) и 0
-            clampedY = Math.max(canvasHeight - mapHeight, Math.min(0, offsetY));
+            minY = canvasHeight - mapHeight;
+            maxY = 0;
         } else {
-            // Если карта меньше экрана - центрируем
-            clampedY = (canvasHeight - mapHeight) / 2;
+            minY = maxY = (canvasHeight - mapHeight) / 2;
         }
 
         return {
-            offsetX: clampedX,
-            offsetY: clampedY,
+            offsetX: Math.max(minX, Math.min(maxX, offsetX)),
+            offsetY: Math.max(minY, Math.min(maxY, offsetY)),
         };
     };
 
