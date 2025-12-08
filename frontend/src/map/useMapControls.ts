@@ -67,7 +67,7 @@ export function useMapControls(
         const mouseMapX = (mouseX - state.offsetX) / state.scale;
         const mouseMapY = (mouseY - state.offsetY) / state.scale;
 
-        const newScale = Math.min(4, Math.max(0.3, state.scale - e.deltaY * 0.001));
+        const newScale = Math.min(4, Math.max(0.2, state.scale - e.deltaY * 0.001));
 
         // Новый offset чтобы та же точка карты осталась под курсором
         const newOffsetX = mouseX - mouseMapX * newScale;
