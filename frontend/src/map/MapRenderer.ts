@@ -15,7 +15,6 @@ export function renderMap(
     ctx.strokeStyle = "#cfcfcf";
     ctx.lineWidth = 1 / scale;
 
-    // Вертикальные линии
     for (let x = 0; x <= size; x++) {
         ctx.beginPath();
         ctx.moveTo(x * cellSize, 0);
@@ -23,7 +22,6 @@ export function renderMap(
         ctx.stroke();
     }
 
-    // Горизонтальные линии
     for (let y = 0; y <= size; y++) {
         ctx.beginPath();
         ctx.moveTo(0, y * cellSize);

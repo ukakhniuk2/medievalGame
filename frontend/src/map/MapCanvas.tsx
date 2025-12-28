@@ -23,7 +23,6 @@ const MapCanvas: React.FC<Props> = ({ size = 800, cellSize = 32, onSelect }) => 
     const controls = useMapControls(canvasRef, state, setState, onSelect);
     const { dragging } = controls;
 
-    // подписка на события мыши
     useEffect(() => {
         const canvas = canvasRef.current!;
 
@@ -42,7 +41,6 @@ const MapCanvas: React.FC<Props> = ({ size = 800, cellSize = 32, onSelect }) => 
         };
     }, [controls]);
 
-    // рендер каждый кадр
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
