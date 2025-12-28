@@ -29,5 +29,15 @@ export function renderMap(
         ctx.stroke();
     }
 
+    if (state.hoveredCell) {
+        ctx.fillStyle = "rgba(128, 128, 128, 0.5)";
+        ctx.fillRect(
+            state.hoveredCell.x * cellSize,
+            state.hoveredCell.y * cellSize,
+            cellSize,
+            cellSize
+        );
+    }
+
     ctx.restore();
 }

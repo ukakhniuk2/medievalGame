@@ -9,4 +9,5 @@ export interface MapState {
     scale: number;
     offsetX: number;
     offsetY: number;
+    hoveredCell?: CellCoord;
 }

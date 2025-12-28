@@ -76,7 +76,30 @@ export function useMapControls(
     };
 
     const onMouseMove = (e: MouseEvent) => {
-        if (!dragging) return;
+        const canvas = canvasRef.current;
+        if (!canvas) return;
+
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left - state.offsetX) / state.scale;
+        const y = (e.clientY - rect.top - state.offsetY) / state.scale;
+
+        const cellX = Math.floor(x / state.cellSize);
+        const cellY = Math.floor(y / state.cellSize);
+
+        let hoveredCell: CellCoord | undefined = undefined;
+        if (cellX >= 0 && cellX < state.size && cellY >= 0 && cellY < state.size) {
+            hoveredCell = { x: cellX, y: cellY };
+        }
+
+        if (!dragging) {
+            if (
+                state.hoveredCell?.x !== hoveredCell?.x ||
+                state.hoveredCell?.y !== hoveredCell?.y
+            ) {
+                setState({ ...state, hoveredCell });
+            }
+            return;
+        }
 
         const dx = e.clientX - last.x;
         const dy = e.clientY - last.y;
@@ -95,6 +118,7 @@ export function useMapControls(
         setState({
             ...state,
             ...clamped,
+            hoveredCell, // Keep track of hover even while dragging
         });
     };
 
